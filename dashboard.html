@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+    <h1>Wellness Dashboard</h1>
+
+    <h2>Consistency Score: {{ consistency }}</h2>
+    <h2>Wellness Score: {{ wellness }}</h2>
+
+    <form method="post">
+        <label>Sleep Hours:</label>
+        <input type="number" name="sleep">
+        <br><br>
+
+        <label>Journal:</label><br>
+        <textarea name="journal"></textarea>
+        <br><br>
+
+        <button>Save</button>
+    </form>
+
+    <h3>Journal Entries:</h3>
+    <ul>
+        {% for entry in journal %}
+        <li>{{ entry }}</li>
+        {% endfor %}
+    </ul>
+
+    <a href="/">Back to Planner</a>
+</body>
+</html>

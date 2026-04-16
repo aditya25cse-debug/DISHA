@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DISHA Planner</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        form {
+            margin: 20px;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background-color: #22c55e;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #16a34a;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #1e293b;
+            margin: 10px auto;
+            padding: 10px;
+            width: 300px;
+            border-radius: 8px;
+        }
+
+        a {
+            margin: 5px;
+            text-decoration: none;
+            color: #38bdf8;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 DISHA - Your Direction</h1>
+
+    <!-- Add Task Form -->
+    <form action="/add" method="post">
+        <input type="text" name="task" placeholder="Enter a task..." required>
+        <button type="submit">Add</button>
+    </form>
+
+    <!-- Task List -->
+    <ul>
+        {% for task in tasks %}
+        <li>
+            {{ task.name }}
+
+            <!-- Complete -->
+            <a class="btn" href="/complete/{{ loop.index0 }}">✔ Complete</a>
+
+            <!-- Skip with Future Flash warning -->
+            <a class="btn"
+               href="/skip/{{ loop.index0 }}"
+               onclick="return confirm('⚠ Future Flash: Skipping this task will reduce your consistency score!')">
+               Skip
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <br>
+
+    <!-- Dashboard Link -->
+    <a href="/dashboard">
+        <button>📊 Go to Dashboard</button>
+    </a>
+
+</body>
+</html>
